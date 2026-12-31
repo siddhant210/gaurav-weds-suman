@@ -13,9 +13,30 @@ function setLang(l) {
   const share = $('#share');
   if (share) {
     const url = location.origin + location.pathname + (l === 'hi' ? '?lang=hi' : '');
-    share.href = 'https://wa.me/?text=' + encodeURIComponent(l === 'hi'
-      ? `गौरव संग सुमन, शनिवार, 20 फरवरी, 2027। गाधा परिवार का स्नेहभरा निमंत्रण: ${url}`
-      : `Gaurav weds Suman, Saturday, 20 February 2027. A loving invitation from the Gaadha family: ${url}`);
+    share.href = 'https://wa.me/?text=' + encodeURIComponent(l === 'hi' ? `🙏 *॥ श्री गणेशाय नमः ॥* 🙏
+
+*गौरव संग सुमन* के शुभ विवाह के मंगल अवसर पर आप सपरिवार सादर आमंत्रित हैं।
+
+📅 शनिवार, 20 फरवरी, 2027
+
+निमंत्रण-पत्र, कार्यक्रम एवं स्थल देखने के लिए लिंक खोलें:
+${url}
+
+कृपया पधारकर वर-वधू को अपना शुभाशीर्वाद प्रदान करें।
+
+निवेदक: समस्त गाधा परिवार` : `🙏 *|| Shri Ganeshaya Namah ||* 🙏
+
+With great joy, we invite you and your family to the wedding of *Gaurav & Suman*.
+
+📅 Saturday, 20 February 2027
+
+Open the invitation for the full programme and venue:
+${url}
+
+Your presence and blessings will mean a lot to us.
+
+With love,
+The Gaadha Family`);
   }
 }
 $$('.langs button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); store.set('gs-chosen-lang', b.dataset.lang) }));
