@@ -11,7 +11,7 @@
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;background:#fff;color:var(--ink);font:17.5px/1.6 Tiro,serif}
 p,h1,h2,h3,ul{margin:0;padding:0}img{display:block}a{color:inherit}
-h1,h2,h3,.d{font-family:Arya,serif;font-weight:700;line-height:1.25;color:var(--maroon)}
+h1,h2,h3,.d{font-family:Heading,serif;font-weight:700;line-height:1.25;color:var(--maroon)}
 .page{position:relative;width:720px;height:912px;overflow:hidden;break-after:page;break-inside:avoid;background:var(--beige)}
 .page:last-of-type{break-after:auto}
 .page>*{position:absolute}
@@ -19,7 +19,7 @@ h1,h2,h3,.d{font-family:Arya,serif;font-weight:700;line-height:1.25;color:var(--
 .sky{inset:0;background:linear-gradient(#fdf5e2,#f6e4c1 48%,#f1cfa6)}
 .c{left:0;right:0;text-align:center}.c>img{margin:auto}
 #arch{inset:0;width:720px;height:912px}
-.names{font-size:78px;line-height:1.1}.names small{font-size:34px;font-weight:400;margin:0 .15em}
+.names{font-size:78px;line-height:1.1}.names small{font:400 34px Tiro,serif;margin:0 .15em}
 .pill{display:inline-block;padding:3px 24px 5px;border-radius:8px;background:var(--maroon);color:var(--cream);font-size:22px;box-shadow:inset 0 0 0 3px var(--maroon),inset 0 0 0 4px var(--brass)}
 .plinth{left:0;right:0;bottom:0;height:92px;background:var(--maroon);border-top:3px solid var(--brass);color:var(--cream);display:flex;align-items:center;gap:14px;padding:0 96px;font-size:23px}
 .plinth i{flex:1;border-bottom:1.5px solid var(--brass);transform:translateY(8px)}
@@ -31,7 +31,7 @@ h1,h2,h3,.d{font-family:Arya,serif;font-weight:700;line-height:1.25;color:var(--
 .verse{display:grid;grid-template-columns:1fr 78px 1fr;gap:0 18px;align-items:center;width:480px;margin:6px auto 0;color:var(--maroon)}
 .verse p:nth-child(odd){text-align:right}.verse p:nth-child(even){text-align:left}.verse p:nth-child(2),.verse p:nth-child(4){grid-column:3}.verse p:nth-child(1),.verse p:nth-child(3){grid-column:1}.verse p{grid-row:2}.verse p:nth-child(-n+2){grid-row:1;align-self:end}.verse p:nth-child(n+3){align-self:start}
 .verse img{grid-area:1/2/3/3;width:78px}
-.nm{font-size:54px;line-height:1.25}.nm small{font-size:32px;font-weight:400}
+.nm{font-size:54px;line-height:1.25}.nm small{font:400 30px Tiro,serif}
 .trio{display:grid;grid-template-columns:180px 1fr 240px;align-items:center;margin:8px 0}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:48px}.twoc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:38px 0 30px}.people{font-size:19.5px;line-height:1.7}.people h3{font-size:27px;margin-bottom:3px}
 /* programme */
@@ -40,7 +40,7 @@ h1,h2,h3,.d{font-family:Arya,serif;font-weight:700;line-height:1.25;color:var(--
 .venue{display:grid;grid-template-columns:112px 1fr 112px;gap:12px;align-items:center;margin:12px 0 10px}
 .vbox{background:var(--maroon);color:var(--cream);border-radius:10px;padding:7px 8px 11px;box-shadow:inset 0 0 0 4px var(--maroon),inset 0 0 0 5px var(--brass)}
 .vbox h2{color:var(--brass);font-size:36px;line-height:1.2}
-.btn{display:inline-block;background:var(--cream);color:var(--maroon);border-radius:7px;font:700 16px/1.3 Arya,serif;text-decoration:none;padding:5px 18px 6px;margin-top:8px}
+.btn{display:inline-block;background:var(--cream);color:var(--maroon);border-radius:7px;font:17px/1.3 Tiro,serif;text-decoration:none;padding:5px 18px 6px;margin-top:8px}
 .note{border-top:1.5px solid var(--maroon);margin-top:9px;padding-top:7px;font-size:17px;line-height:1.5}
 .flip{transform:scaleX(-1)}
 </style>
@@ -66,13 +66,13 @@ h1,h2,h3,.d{font-family:Arya,serif;font-weight:700;line-height:1.25;color:var(--
   <img class="k" src="../assets/art/corner.svg" alt=""><img class="k r" src="../assets/art/corner.svg" alt="">
   <div class="in">
     <p>॥ श्री गणेशाय नमः ॥</p>
-    <div class="verse"><p>ॐ वक्रतुण्ड महाकाय,</p><p>सूर्य कोटि समप्रभ ।</p><p>निर्विघ्‍नं कुरु मे देव,</p><p>सर्व कार्येषु सर्वदा ॥</p><img src="../assets/art/ganesh.svg" alt=""></div>
+    <div class="verse"><p>ॐ वक्रतुण्ड महाकाय,</p><p>सूर्यकोटि समप्रभ ।</p><p>निर्विघ्‍नं कुरु मे देव,</p><p>सर्वकार्येषु सर्वदा ॥</p><img src="../assets/art/ganesh.svg" alt=""></div>
     <p style="margin-top:14px">बाबा रामदेव जी की एवं पितृ जी महाराज की असीम अनुकम्पा से</p>
     <h2 style="font-size:26px;margin:4px 0">श्रीमती नर्बदा देवी एवं स्व. श्री भगवती प्रसाद जी गाधा</h2>
     <p>अपने सुपौत्र</p>
     <h1 class="nm"><small>चि.</small> गौरव</h1>
     <p>(सुपुत्र श्रीमती कविता एवं श्री मुकेश कुमार गाधा)<br>निवासी-जयपुर (चूड़ी अजीतगढ़ वाले)</p>
-    <div class="trio"><img src="../assets/art/horse.svg" style="width:142px;margin-left:16px" alt=""><div><p class="d" style="font-size:29px;font-weight:400;line-height:1">संग</p><img src="../assets/art/knot.svg" style="width:146px;margin:-22px auto 0" alt=""></div><img src="../assets/art/doli.svg" style="width:240px" alt=""></div>
+    <div class="trio"><img src="../assets/art/horse.svg" style="width:142px;margin-left:16px" alt=""><div><p class="d" style="font:400 29px/1 Tiro,serif">संग</p><img src="../assets/art/knot.svg" style="width:146px;margin:-22px auto 0" alt=""></div><img src="../assets/art/doli.svg" style="width:240px" alt=""></div>
     <h1 class="nm" style="margin-top:-4px"><small>सौ.कां.</small> सुमन</h1>
     <p>(सुपौत्री श्रीमती चंदा देवी एवं स्व. श्री नथमल जी बाटु)<br>(सुपुत्री श्रीमती डिम्पल देवी एवं श्री प्रमोद जी बाटु)<br>निवासी-लक्ष्मणगढ़</p>
     <p>के</p>
@@ -117,7 +117,7 @@ h1,h2,h3,.d{font-family:Arya,serif;font-weight:700;line-height:1.25;color:var(--
     </div>
     <img src="../assets/art/nagada.svg" style="width:84px;margin:0 auto 10px" alt="">
     <h3>:: प्रतिष्ठान ::</h3>
-    <p style="font-size:20px">मोनार्च टेलर्स, जयपुर<br>श्याम कशीदा एण्ड मैचिंग सेन्टर, जयपुर<br><span style="font:700 21px Amita">Saanvis Technologies, Jaipur</span></p>
+    <p style="font-size:20px">मोनार्च टेलर्स, जयपुर<br>श्याम कशीदा एण्ड मैचिंग सेन्टर, जयपुर<br><span style="font-size:20px">Saanvis Technologies, Jaipur</span></p>
   </div>
 </div>
 
@@ -130,7 +130,7 @@ h1,h2,h3,.d{font-family:Arya,serif;font-weight:700;line-height:1.25;color:var(--
   <div class="c" style="top:524px;font-size:16px">रास्ते के लिए QR स्कैन करें या बटन दबाएँ</div>
   <div class="c" style="top:548px"><a class="btn" style="font-size:19px;padding:8px 24px 10px" href="https://www.google.com/maps/search/?api=1&amp;query=Eden%20Garden%20and%20Resorts%2C%20Kesar%20Circle%2C%20Muhana%20Mandi%20Road%2C%20Mansarovar%2C%20Jaipur">गूगल मैप पर देखें</a> &nbsp; <a class="btn" style="font-size:19px;padding:8px 24px 10px" href="https://www.google.com/maps/dir/?api=1&amp;destination=Eden%20Garden%20and%20Resorts%2C%20Kesar%20Circle%2C%20Muhana%20Mandi%20Road%2C%20Mansarovar%2C%20Jaipur">रास्ता देखें</a></div>
   <div style="left:0;right:0;bottom:0;height:270px;background:var(--beige);border-top:4px solid var(--brass)"></div>
-  <img src="../assets/art/mono.svg" style="right:58px;bottom:52px;width:170px" alt="G S">
+  <img src="../assets/art/logo.svg" style="right:58px;bottom:52px;width:170px" alt="G S">
   <div style="left:60px;bottom:50px;color:var(--ink);font-size:18px;line-height:1.6"><p>प्रेषक :</p><h2 style="font-size:27px">मुकेश कुमार, अभय कुमार गाधा</h2><p>49/50, धूलेश्‍वर बाग, सी-स्कीम, जयपुर</p><p>मो. : <a href="tel:+919511519129">9511519129</a>, <a href="tel:+919660012441">9660012441</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Dhuleshwar%20Garden%2C%20C%20Scheme%2C%20Ashok%20Nagar%2C%20Jaipur%2C%20Rajasthan">धूलेश्‍वर बाग मैप पर देखें</a></p></div>
 </div>
 

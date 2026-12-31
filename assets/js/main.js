@@ -5,22 +5,21 @@ const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
 const q = new URLSearchParams(location.search);
 
-/* ---------- language: ?lang=en opens in English ---------- */
+/* ---------- language: English first, ?lang=hi opens in Hindi ---------- */
 function setLang(l) {
-  root.lang = l; store.set('gs-lang', l);
-  document.title = l === 'en' ? 'Gaurav weds Suman' : 'गौरव संग सुमन · शुभ विवाह';
+  root.lang = l;
+  document.title = l === 'hi' ? 'गौरव संग सुमन · शुभ विवाह' : 'Gaurav weds Suman';
   $$('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   const share = $('#share');
   if (share) {
-    const url = location.origin + location.pathname + (l === 'en' ? '?lang=en' : '');
-    share.href = 'https://wa.me/?text=' + encodeURIComponent(l === 'en'
-      ? `Gaurav weds Suman, Saturday, 20 February 2027. A loving invitation from the Gaadha family: ${url}`
-      : `गौरव संग सुमन, शनिवार, 20 फरवरी, 2027। गाधा परिवार का स्नेहभरा निमंत्रण: ${url}`);
+    const url = location.origin + location.pathname + (l === 'hi' ? '?lang=hi' : '');
+    share.href = 'https://wa.me/?text=' + encodeURIComponent(l === 'hi'
+      ? `गौरव संग सुमन, शनिवार, 20 फरवरी, 2027। गाधा परिवार का स्नेहभरा निमंत्रण: ${url}`
+      : `Gaurav weds Suman, Saturday, 20 February 2027. A loving invitation from the Gaadha family: ${url}`);
   }
 }
-$$('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-const asked = q.get('lang') || store.get('gs-lang');
-setLang(asked === 'en' ? 'en' : 'hi');
+$$('.langs button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); store.set('gs-chosen-lang', b.dataset.lang) }));
+setLang((q.get('lang') || store.get('gs-chosen-lang')) === 'hi' ? 'hi' : 'en');
 
 /* ---------- guest name on the envelope: ?to=रमेश जी ---------- */
 const to = (q.get('to') || '').trim().slice(0, 60);
@@ -30,7 +29,7 @@ if (to) { $('#guest b').textContent = to; $('#guest').hidden = false; }
 const hero = $('#hero'), arch = $('#arch'), hang = $('.hang');
 function drawArch() {
   const W = hero.clientWidth, H = hero.clientHeight, small = W < 760, m = Math.max(small ? 14 : 34, (W - 1080) / 2), cx = W / 2;
-  const { svg, pts, f, at } = cuspedArch({ W, H, m, small });
+  const { svg, pts, f, at } = cuspedArch({ W, H, m, small, top: small ? 70 : 92 });
   arch.setAttribute('viewBox', `0 0 ${W} ${H}`); arch.innerHTML = svg;
   hero.style.setProperty('--at', f(at) + 'px');
   // garlands hang from the cusps
@@ -133,29 +132,4 @@ function count() {
   if (!left) { $('#count').hidden = true; $('#count').style.display = 'none' }
 }
 count(); setInterval(count, 1000);
-
-/* ---------- music: tanpura and santoor, Raag Bhupali, made in the browser ---------- */
-const btn = $('#music'); let ac, out, timer, next = 0, step = 0;
-const SA = 138.59, N = { S: 0, R: 2, G: 4, P: 7, D: 9 }, hz = (n, o = 0) => SA * 2 ** (N[n] / 12 + o);
-const LINE = 'G2 - R2 S2 - R2 G2 - P2 - G2 - D2 P2 G2 - G2 P2 D2 S3 - D2 P2 - G2 R2 G2 - R2 - S2 - S2 R2 G2 P2 - D2 S3 - R3 S3 D2 - P2 G2 P2 - D2 P2 G2 R2 - G2 R2 S2 D1 S2 -'.split(' ');
-function pluck(ctx, f, t, vol, len, bright) {          // Karplus-Strong string
-  const r = ctx.sampleRate, n = Math.round(r / f), L = Math.floor(r * len), b = ctx.createBuffer(1, L, r), d = b.getChannelData(0); let p = 0;
-  for (let i = 0; i < n; i++) { p += ((Math.random() * 2 - 1) - p) * bright; d[i] = p }
-  for (let i = n; i < L; i++) d[i] = (d[i - n] + d[i - n + 1]) * .4985;
-  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + len * .6); g.gain.linearRampToValueAtTime(0, t + len); s.connect(g).connect(ctx.master); s.start(t);
-}
-function rig(ctx) { const g = ctx.createGain(), l = ctx.createDelay(1), fb = ctx.createGain(), c = ctx.createDynamicsCompressor(); l.delayTime.value = .31; fb.gain.value = .3; g.connect(c); g.connect(l); l.connect(fb).connect(l); fb.connect(c); c.connect(ctx.destination); ctx.master = g; return g }
-function bar16(ctx, t, i) {
-  if (i % 4 === 0) { const k = (i / 4) % 4; pluck(ctx, [hz('P', -1), hz('S'), hz('S'), hz('S', -1)][k], t, .3, 3.6, .35) }
-  const n = LINE[i % LINE.length]; if (n !== '-') { const f = hz(n[0], +n[1] - 1); pluck(ctx, f, t, .34, 1.9, .8); pluck(ctx, f * 1.003, t + .012, .16, 1.6, .9) }
-}
-window.gsMusic = { rig, bar16, steps: LINE.length, beat: .36 };
-btn.addEventListener('click', async () => {
-  const on = btn.getAttribute('aria-pressed') !== 'true'; btn.setAttribute('aria-pressed', on); clearInterval(timer);
-  if (!on) { out?.gain.linearRampToValueAtTime(0, ac.currentTime + .4); setTimeout(() => btn.getAttribute('aria-pressed') !== 'true' && ac.suspend(), 500); return }
-  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = rig(ac) }
-  await ac.resume(); out.gain.cancelScheduledValues(ac.currentTime); out.gain.setValueAtTime(0, ac.currentTime); out.gain.linearRampToValueAtTime(.8, ac.currentTime + 1.2);
-  next = ac.currentTime + .1; timer = setInterval(() => { if (next < ac.currentTime) next = ac.currentTime + .05; while (next < ac.currentTime + .6) { bar16(ac, next, step++); next += .36 } }, 150);
-});
-document.addEventListener('visibilitychange', () => { if (document.hidden && btn.getAttribute('aria-pressed') === 'true') btn.click() });
 }

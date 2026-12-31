@@ -1,9 +1,5 @@
-/* Devanagari display: Arya. Latin display: Amita. Body: Tiro Devanagari Hindi. */
-@font-face{font-family:Arya;font-weight:400;font-display:swap;src:url(../fonts/arya-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
-@font-face{font-family:Arya;font-weight:700;font-display:swap;src:url(../fonts/arya-devanagari-700-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
-@font-face{font-family:Arya;font-weight:400;font-display:swap;src:url(../fonts/arya-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F}
-@font-face{font-family:Arya;font-weight:700;font-display:swap;src:url(../fonts/arya-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F}
-@font-face{font-family:Amita;font-weight:400;font-display:swap;src:url(../fonts/amita-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Amita;font-weight:700;font-display:swap;src:url(../fonts/amita-latin-700-normal.woff2) format("woff2")}
+/* Headings: Martel for Hindi, Rozha One for English and digits. Text: Tiro Devanagari Hindi. */
+@font-face{font-family:Heading;font-weight:400 800;font-display:swap;size-adjust:94%;src:url(../fonts/martel-devanagari-800-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:Heading;font-weight:400 800;font-display:swap;src:url(../fonts/rozha-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F}
 @font-face{font-family:Tiro;font-display:swap;src:url(../fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
 @font-face{font-family:Tiro;font-display:swap;src:url(../fonts/tiro-devanagari-hindi-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F}

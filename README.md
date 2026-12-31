@@ -8,7 +8,7 @@ Wedding invitation website in Hindi and English, with a printable Hindi card (PD
 
 ## Links
 
-- `?lang=en` opens the site in English.
+- The site opens in English. `?lang=hi` opens it in Hindi.
 - `?to=रमेश जी` prints the guest's name on the envelope, after श्रीमान्.
 
-Fonts: Arya, Amita and Tiro Devanagari Hindi, all under the SIL Open Font License.
+Fonts: Martel, Rozha One and Tiro Devanagari Hindi, all under the SIL Open Font License.
