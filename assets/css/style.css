@@ -54,7 +54,6 @@ section{position:relative}
 .door.left b{right:16px}.door.right b{left:16px}
 .cover-toran{position:absolute;inset:-4px 0 auto;height:clamp(120px,20vh,190px);background:url(../art/toran.svg) 50% 0/auto 100% repeat-x;transition:transform 1.1s ease-in,opacity 1s}
 .plaque{position:relative;width:min(410px,calc(100vw - 40px));margin-top:2vh;padding:46px 26px 0;text-align:center;background:var(--beige);border-radius:200px 200px 14px 14px/120px 120px 14px 14px;box-shadow:inset 0 0 0 8px var(--beige),inset 0 0 0 11px var(--maroon),inset 0 0 0 14px var(--beige),inset 0 0 0 15px var(--maroon),0 24px 50px #20030b99;transition:transform .9s cubic-bezier(.5,0,.8,.4),opacity .7s .1s}
-#guest{font-size:21px;line-height:1.4;padding:0 12px 6px;overflow-wrap:anywhere}
 .c-shubh{width:min(210px,52vw);margin:auto}
 .c-names{font:700 clamp(30px,8.6vw,38px)/1.4 var(--disp);color:var(--maroon)}
 .c-names small{font:400 .58em var(--text)}

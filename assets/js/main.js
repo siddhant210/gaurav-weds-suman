@@ -42,10 +42,6 @@ The Gaadha Family`);
 $$('.langs button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); store.set('gs-chosen-lang', b.dataset.lang) }));
 setLang((q.get('lang') || store.get('gs-chosen-lang')) === 'hi' ? 'hi' : 'en');
 
-/* ---------- guest name on the envelope: ?to=रमेश जी ---------- */
-const to = (q.get('to') || '').trim().slice(0, 60);
-if (to) { $('#guest b').textContent = to; $('#guest').hidden = false; }
-
 /* ---------- hero arch ---------- */
 const hero = $('#hero'), arch = $('#arch'), hang = $('.hang');
 function drawArch() {
